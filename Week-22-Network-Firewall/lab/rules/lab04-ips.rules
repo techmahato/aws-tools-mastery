@@ -1,0 +1,2 @@
+drop tls $EXTERNAL_NET any -> $HOME_NET any (msg:"Deprecated TLS version blocked"; flow:established,to_client; ssl_version:tls1.0,tls1.1; sid:100; rev:1;)
+drop tls $HOME_NET any -> $EXTERNAL_NET any (msg:"Blocked SNI gist.github.com (no code pastes out)"; tls.sni; content:"gist.github.com"; startswith; endswith; nocase; sid:101; rev:1;)

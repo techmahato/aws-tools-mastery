@@ -1,0 +1,14 @@
+{
+  "RulesSource": {
+    "RulesSourceList": {
+      "Targets": [
+        ".amazonaws.com",
+        ".github.com",
+        ".githubusercontent.com",
+        "example.com"
+      ],
+      "TargetTypes": ["TLS_SNI", "HTTP_HOST"],
+      "GeneratedRulesType": "ALLOWLIST"
+    }
+  }
+}

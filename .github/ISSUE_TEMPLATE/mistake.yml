@@ -1,0 +1,23 @@
+name: Report a mistake
+description: Something in the notes or labs is wrong, outdated or broken
+labels: [mistake]
+body:
+  - type: input
+    id: file
+    attributes:
+      label: File or module
+      placeholder: Week-22-Network-Firewall/modules/M07-ng-rule-groups.md
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong?
+      description: Paste the line or the command output. Never paste access keys or account IDs.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested fix or source
+      description: A link to the AWS docs helps a lot.

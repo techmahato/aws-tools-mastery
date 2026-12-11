@@ -1,0 +1,5 @@
+accept:hook tcp:all $HOME_NET any -> $EXTERNAL_NET any (tcp.session:setup; flow:to_server; sid:1;)
+accept:hook tcp:all $EXTERNAL_NET any -> $HOME_NET any (tcp.session:setup; flow:to_client; sid:2;)
+accept:hook tcp:all $HOME_NET any -> $EXTERNAL_NET any (app-layer-protocol:tls; sid:3;)
+accept:flow tls:<client_hello $HOME_NET any -> $EXTERNAL_NET any (msg:"Allow AWS APIs (SSM needs these)"; tls.sni; dotprefix; content:".amazonaws.com"; endswith; nocase; sid:4;)
+accept:flow tls:<client_hello $HOME_NET any -> $EXTERNAL_NET any (msg:"Allow example.com and subdomains"; tls.sni; dotprefix; content:".example.com"; endswith; nocase; sid:5;)

@@ -1,0 +1,6 @@
+drop tls $HOME_NET any -> $EXTERNAL_NET any (msg:"Block example.org over TLS"; tls.sni; content:"example.org"; startswith; endswith; nocase; flow:to_server; sid:100001; rev:1;)
+drop http $HOME_NET any -> $EXTERNAL_NET any (msg:"Block plain HTTP"; flow:to_server; sid:100002; rev:1;)
+pass http $HOME_NET any -> $EXTERNAL_NET any (msg:"Exception neverssl.com over HTTP"; http.host; content:"neverssl.com"; endswith; nocase; flow:to_server; sid:100003; rev:1;)
+drop tcp $HOME_NET any -> $EXTERNAL_NET 22 (msg:"No outbound SSH"; flow:to_server; sid:100004; rev:1;)
+alert icmp $HOME_NET any -> $EXTERNAL_NET any (msg:"Outbound ping seen"; sid:100005; rev:1;)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"curl user-agent seen"; http.user_agent; content:"curl"; startswith; flow:to_server; sid:100006; rev:1;)

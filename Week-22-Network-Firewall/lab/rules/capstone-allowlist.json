@@ -1,0 +1,15 @@
+{
+  "RulesSource": {
+    "RulesSourceList": {
+      "Targets": [
+        ".amazonaws.com",
+        "pypi.org",
+        "files.pythonhosted.org",
+        ".github.com",
+        ".githubusercontent.com"
+      ],
+      "TargetTypes": ["TLS_SNI", "HTTP_HOST"],
+      "GeneratedRulesType": "ALLOWLIST"
+    }
+  }
+}

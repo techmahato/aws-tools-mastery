@@ -1,0 +1,1 @@
+drop http $HOME_NET any -> $EXTERNAL_NET any (msg:"Block URL path /secret (only visible after TLS decryption)"; http.uri; content:"/secret"; startswith; nocase; sid:8001; rev:1;)

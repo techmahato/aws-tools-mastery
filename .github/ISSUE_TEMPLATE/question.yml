@@ -1,0 +1,17 @@
+name: Ask a question
+description: Stuck on a concept or a lab step
+labels: [question]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Which week, module or lab?
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What did you try, and what happened? Never paste access keys or account IDs.
+    validations:
+      required: true

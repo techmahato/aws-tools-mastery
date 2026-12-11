@@ -1,0 +1,1 @@
+accept:flow tcp:all $HOME_NET any -> $EXTERNAL_NET any (msg:"Placeholder: the firewall default action ACCEPT does the real work in this lab"; sid:1;)
